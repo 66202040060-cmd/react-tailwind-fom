@@ -1,7 +1,6 @@
 import MemberCard from './MemberCard';
 
 function App() {
-  // ข้อ 2: เตรียมข้อมูลทีมในรูปแบบ Array ตามโจทย์
   const teamMembers = [
     { name: "Alice", role: "Frontend Developer", avatar: "https://api.dicebear.com/7.x/avataaars/svg?seed=Alice" },
     { name: "Bob", role: "Backend Developer", avatar: "https://api.dicebear.com/7.x/avataaars/svg?seed=Bob" },
@@ -9,21 +8,15 @@ function App() {
   ];
 
   return (
-    <div style={{ padding: '40px', textAlign: 'center', backgroundColor: '#f0f2f5', minHeight: '100vh' }}>
-      <h1 style={{ marginBottom: '30px', color: '#1a1a1a' }}>CodeVerse Studio Team</h1>
-      <div style={{ display: 'flex', justifyContent: 'center', flexWrap: 'wrap', gap: '20px' }}>
-        {/* ข้อ 4: ใช้ .map() แสดงผล MemberCard ทั้งหมด */}
+    // ใช้ Tailwind Class เช่น bg-gray-100, min-h-screen
+    <div className="bg-gray-100 min-h-screen p-10">
+      <h1 className="text-4xl font-bold text-center text-blue-600 mb-10">CodeVerse Team (Tailwind)</h1>
+      <div className="flex flex-wrap justify-center gap-6">
         {teamMembers.map((member, index) => (
-          <MemberCard 
-            key={index} 
-            name={member.name} 
-            role={member.role} 
-            avatar={member.avatar} 
-          />
+          <MemberCard key={index} {...member} />
         ))}
       </div>
     </div>
   );
 }
-
 export default App;
